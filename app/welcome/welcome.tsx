@@ -25,7 +25,7 @@ export function Welcome() {
               Hello Maya!
             </p>
             <p className="leading-6 text-gray-700 dark:text-gray-200 text-center">
-              This is our project!
+              This is so cool !
             </p>
             <ul>
               {resources.map(({ href, text, icon }) => (
