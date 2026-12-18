@@ -9,6 +9,9 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { TreeBackground } from "./components/TreeBackground";
+import { Sidebar } from "./components/Sidebar";
+import { Panel } from "./components/Panel";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -41,8 +44,26 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative min-h-screen text-green-50">
+      <TreeBackground />
+      <div className="relative z-10 flex min-h-screen flex-col md:flex-row">
+        <Sidebar />
+        <main className="flex-1 p-6 md:p-12">
+          <div className="mx-auto max-w-4xl space-y-8">{children}</div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
-  return <Outlet />;
+  return (
+    <Shell>
+      <Outlet />
+    </Shell>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
@@ -62,14 +83,16 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
-      )}
-    </main>
+    <Shell>
+      <Panel>
+        <h1 className="text-3xl font-bold text-white">{message}</h1>
+        <p className="mt-2">{details}</p>
+        {stack && (
+          <pre className="mt-4 w-full overflow-x-auto p-4">
+            <code>{stack}</code>
+          </pre>
+        )}
+      </Panel>
+    </Shell>
   );
 }

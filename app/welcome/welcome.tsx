@@ -1,9 +1,34 @@
+import { Link } from "react-router";
 import logoDark from "./logo-dark.svg";
 import logoLight from "./logo-light.svg";
 
-export function Welcome() {
+const themes = {
+  maya: {
+    page: "",
+    card: "bg-white dark:bg-gray-900",
+    button:
+      "bg-yellow-600 text-gray-900 hover:bg-yellow-700 focus:ring-yellow-400",
+  },
+  gary: {
+    page: "min-h-screen bg-sky-200 dark:bg-sky-900",
+    card: "bg-pink-100 dark:bg-pink-950",
+    button:
+      "border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 focus:ring-gray-400",
+  },
+};
+
+export function Welcome({
+  name,
+  buttonTo,
+  theme = "maya",
+}: {
+  name: string;
+  buttonTo: string;
+  theme?: keyof typeof themes;
+}) {
+  const t = themes[theme];
   return (
-    <main className="flex items-center justify-center pt-16 pb-4">
+    <main className={`flex items-center justify-center pt-16 pb-4 ${t.page}`}>
       <div className="flex-1 flex flex-col items-center gap-16 min-h-0">
         <header className="flex flex-col items-center gap-9">
           <div className="w-[500px] max-w-[100vw] p-4">
@@ -20,9 +45,9 @@ export function Welcome() {
           </div>
         </header>
         <div className="max-w-[300px] w-full space-y-6 px-4">
-          <nav className="rounded-3xl border border-gray-200 p-6 dark:border-gray-700 space-y-4">
+          <nav className={`rounded-3xl border border-gray-200 p-6 dark:border-gray-700 space-y-4 ${t.card}`}>
             <p className="leading-6 text-gray-700 dark:text-gray-200 text-center">
-              Hello Maya!
+              Hello {name}!
             </p>
             <p className="leading-6 text-gray-700 dark:text-gray-200 text-center">
               This is so cool!!
@@ -42,6 +67,12 @@ export function Welcome() {
                 </li>
               ))}
             </ul>
+            <Link
+              to={buttonTo}
+              className={`block w-full rounded-xl px-4 py-3 text-center font-medium focus:outline-none focus:ring-2 ${t.button}`}
+            >
+              Click me
+            </Link>
           </nav>
         </div>
       </div>
