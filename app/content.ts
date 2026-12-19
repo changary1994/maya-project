@@ -4,12 +4,12 @@
 // ---------------------------------------------------------------
 
 export const profile = {
-  name: "Maya", // TODO: add your last name
+  name: "Le'Ona", // TODO: add your last name if you like
   title: "Software Developer", // TODO: your role or field
   tagline:
     "I build clean, thoughtful web experiences and enjoy turning ideas into working products.", // TODO
   location: "New York, NY", // TODO
-  email: "maya@example.com", // TODO: your email
+  email: "leonaguadalupe3@gmail.com",
   phone: "", // optional, e.g. "(555) 123-4567"
   linkedin: "https://www.linkedin.com/in/your-profile", // TODO: your LinkedIn URL
   github: "", // optional, e.g. "https://github.com/your-username"
@@ -17,7 +17,7 @@ export const profile = {
 
 export const about = {
   paragraphs: [
-    "Hi, I'm Maya! I'm a developer who loves building things for the web. I care about writing clean code, designing interfaces that feel effortless, and always learning something new.", // TODO
+    "Hi, I'm Le'Ona! I'm a developer who loves building things for the web. I care about writing clean code, designing interfaces that feel effortless, and always learning something new.", // TODO
     "When I'm not coding, you can find me outdoors, exploring new places, or working on a side project.", // TODO
   ],
   skills: [

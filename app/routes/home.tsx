@@ -29,7 +29,7 @@ export default function Home() {
         </div>
       </Panel>
 
-      <Panel>
+      <Panel order={1}>
         <h2 className="text-2xl font-bold text-white">Featured work</h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
           {projects.slice(0, 2).map((p) => (

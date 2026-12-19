@@ -13,7 +13,7 @@ const pages = [
 
 export function Sidebar() {
   return (
-    <aside className="w-full shrink-0 border-b-2 border-black bg-black/50 p-6 backdrop-blur-sm md:sticky md:top-0 md:h-screen md:w-64 md:border-b-0 md:border-r-2">
+    <aside className="relative z-10 w-full shrink-0 border-b-2 border-black bg-black/50 p-6 backdrop-blur-sm md:sticky md:top-0 md:h-screen md:w-64 md:border-b-0 md:border-r-2">
       <div className="mb-6 text-center md:mb-10 md:text-left">
         <p className="text-2xl font-bold text-white">{profile.name}</p>
         <p className="text-sm text-green-200">{profile.title}</p>

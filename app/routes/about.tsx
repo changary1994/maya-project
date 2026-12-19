@@ -20,7 +20,7 @@ export default function About() {
           ))}
         </div>
       </Panel>
-      <Panel>
+      <Panel order={1}>
         <h2 className="text-2xl font-bold text-white">Skills</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {about.skills.map((skill) => (

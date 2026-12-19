@@ -18,8 +18,8 @@ export default function Projects() {
         <p className="mt-2 text-lg">A selection of things I've built.</p>
       </Panel>
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((p) => (
-          <Panel key={p.title} className="flex flex-col">
+        {projects.map((p, i) => (
+          <Panel key={p.title} order={i + 1} className="flex flex-col">
             <h2 className="text-2xl font-bold text-white">{p.title}</h2>
             <p className="mt-3 flex-1 leading-relaxed">{p.description}</p>
             <ul className="mt-4 flex flex-wrap gap-2">

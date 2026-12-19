@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import type { Route } from "./+types/root";
@@ -12,6 +13,7 @@ import "./app.css";
 import { TreeBackground } from "./components/TreeBackground";
 import { Sidebar } from "./components/Sidebar";
 import { Panel } from "./components/Panel";
+import { WindGust } from "./components/WindGust";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -45,13 +47,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
+  // Keying on the path replays the wind animation on every page change.
+  const { pathname } = useLocation();
   return (
-    <div className="relative min-h-screen text-green-50">
+    <div className="relative min-h-screen overflow-x-hidden text-green-50">
       <TreeBackground />
+      <WindGust key={`gust-${pathname}`} />
       <div className="relative z-10 flex min-h-screen flex-col md:flex-row">
         <Sidebar />
         <main className="flex-1 p-6 md:p-12">
-          <div className="mx-auto max-w-4xl space-y-8">{children}</div>
+          <div key={pathname} className="mx-auto max-w-4xl space-y-8">
+            {children}
+          </div>
         </main>
       </div>
     </div>

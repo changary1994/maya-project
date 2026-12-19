@@ -7,6 +7,91 @@
 
 html,
 body {
-  background-color: #1f5f3a;
+  background-color: #123222;
   color-scheme: dark;
+}
+
+/* ---------- Wind transition (a light breeze) ---------- */
+
+/* Text boxes drift in a short way from the left, sway gently, and settle. */
+@keyframes wind-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px) skewX(-3deg);
+    filter: blur(2px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(4px) skewX(0.6deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* The text inside each box follows softly behind. */
+@keyframes wind-text {
+  0% {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Faint wisps of air drifting across the screen. */
+@keyframes wind-streak {
+  0% {
+    opacity: 0;
+    transform: translateX(-30vw);
+  }
+  30% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110vw);
+  }
+}
+
+.wind-panel {
+  animation: wind-in 1.4s cubic-bezier(0.33, 0.8, 0.4, 1) both;
+  animation-delay: var(--wind-delay, 0ms);
+}
+
+.wind-panel > * {
+  animation: wind-text 1s ease-out both;
+  animation-delay: calc(var(--wind-delay, 0ms) + 300ms);
+}
+.wind-panel > *:nth-child(2) { animation-delay: calc(var(--wind-delay, 0ms) + 400ms); }
+.wind-panel > *:nth-child(3) { animation-delay: calc(var(--wind-delay, 0ms) + 500ms); }
+.wind-panel > *:nth-child(4) { animation-delay: calc(var(--wind-delay, 0ms) + 600ms); }
+.wind-panel > *:nth-child(5) { animation-delay: calc(var(--wind-delay, 0ms) + 700ms); }
+.wind-panel > *:nth-child(n + 6) { animation-delay: calc(var(--wind-delay, 0ms) + 800ms); }
+
+.wind-streak {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, rgba(220, 255, 230, 0.5), transparent);
+  animation-name: wind-streak;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+/* People who've asked their device for less motion see the page without the wind. */
+@media (prefers-reduced-motion: reduce) {
+  .wind-panel,
+  .wind-panel > * {
+    animation: none;
+  }
+  .wind-streak {
+    display: none;
+  }
 }
