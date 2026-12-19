@@ -5,3 +5,6 @@
 # React Router
 /.react-router/
 /build/
+
+# Local notes and screenshots from Claude, not part of the site
+/Claude outputs/
