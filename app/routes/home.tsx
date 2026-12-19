@@ -1,7 +1,5 @@
-import { Link } from "react-router";
 import type { Route } from "./+types/home";
 import { Panel } from "../components/Panel";
-import { blackButton } from "../components/Sidebar";
 import { profile, projects } from "../content";
 
 export function meta({}: Route.MetaArgs) {
@@ -23,10 +21,6 @@ export default function Home() {
         </h1>
         <p className="mt-2 text-xl text-green-100">{profile.title}</p>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed">{profile.tagline}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/projects" className={`${blackButton}`}>View my projects</Link>
-          <Link to="/about" className={`${blackButton}`}>More about me</Link>
-        </div>
       </Panel>
 
       <Panel order={1}>

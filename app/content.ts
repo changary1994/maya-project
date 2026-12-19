@@ -11,7 +11,7 @@ export const profile = {
   location: "New York, NY", // TODO
   email: "leonaguadalupe3@gmail.com",
   phone: "", // optional, e.g. "(555) 123-4567"
-  linkedin: "https://www.linkedin.com/in/your-profile", // TODO: your LinkedIn URL
+  linkedin: "https://www.linkedin.com/in/le-ona-guadalupe-0424a7238/", // TODO: your LinkedIn URL
   github: "", // optional, e.g. "https://github.com/your-username"
 };
 
