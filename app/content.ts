@@ -27,6 +27,7 @@ export const about = {
     "Tailwind CSS",
     "Node.js",
     "Git",
+    "Claude",
   ], // TODO
 };
 
